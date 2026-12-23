@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 350px;
+            margin: 50px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #2878d0;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>სტუდენტის რეგისტრაცია</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div>
+            {{ form.first_name.label_tag }}
+            {{ form.first_name }}
+            <div class="error">
+                {{ form.first_name.errors }}
+            </div>
+        </div>
+
+        <div>
+            {{ form.last_name.label_tag }}
+            {{ form.last_name }}
+            <div class="error">
+                {{ form.last_name.errors }}
+            </div>
+        </div>
+
+        <div>
+            {{ form.email.label_tag }}
+            {{ form.email }}
+            <div class="error">
+                {{ form.email.errors }}
+            </div>
+        </div>
+
+        <div>
+            {{ form.age.label_tag }}
+            {{ form.age }}
+            <div class="error">
+                {{ form.age.errors }}
+            </div>
+        </div>
+
+        <div>
+            {{ form.course.label_tag }}
+            {{ form.course }}
+            <div class="error">
+                {{ form.course.errors }}
+            </div>
+        </div>
+
+        <button type="submit">რეგისტრაცია</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
